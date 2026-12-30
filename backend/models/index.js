@@ -1,0 +1,11 @@
+export { User } from './User.js';
+export { Category } from './Category.js';
+export { Transaction } from './Transaction.js';
+export { Budget } from './Budget.js';
+export { SavingsGoal } from './SavingsGoal.js';
+export { RecurringTransaction } from './RecurringTransaction.js';
+export { PurchaseDecision } from './PurchaseDecision.js';
+export { Notification } from './Notification.js';
+export { FinancialInsight } from './FinancialInsight.js';
+export { UserSettings } from './UserSettings.js';
+export { AuditLog } from './AuditLog.js';

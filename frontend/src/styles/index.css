@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Inter', 'Manrope', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-canvas text-ink dark:bg-[#0B1120] dark:text-slate-100;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  /* Tabular numerals for crisp alignment of monetary values */
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+@layer components {
+  .pw-card {
+    @apply bg-white dark:bg-[#11192B] border border-slate-200/80 dark:border-slate-800 rounded-2xl shadow-card transition-all duration-200;
+  }
+
+  .pw-card-hover {
+    @apply pw-card hover:shadow-cardHover hover:border-slate-300/80 dark:hover:border-slate-700;
+  }
+
+  .pw-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-navy text-white px-4 py-2.5 text-sm font-semibold shadow-sm hover:bg-navy-700 active:scale-[0.99] transition-all disabled:opacity-50 disabled:cursor-not-allowed dark:bg-emerald-500 dark:hover:bg-emerald-600;
+  }
+
+  .pw-btn-emerald {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-500 text-white px-4 py-2.5 text-sm font-semibold shadow-sm hover:bg-emerald-600 active:scale-[0.99] transition-all disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .pw-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-ink dark:text-slate-100 px-4 py-2.5 text-sm font-medium hover:bg-slate-50 dark:hover:bg-slate-800 active:scale-[0.99] transition-all disabled:opacity-50;
+  }
+
+  .pw-btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl text-slate-600 dark:text-slate-300 px-3 py-2 text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors;
+  }
+
+  .pw-btn-danger {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-red-500 text-white px-4 py-2.5 text-sm font-semibold hover:bg-red-600 active:scale-[0.99] transition-all disabled:opacity-50;
+  }
+
+  .pw-input {
+    @apply w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0F172A] px-3.5 py-2.5 text-sm text-ink dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 focus:border-emerald-500 transition-all;
+  }
+
+  .pw-label {
+    @apply block text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400 mb-1.5;
+  }
+
+  .pw-badge {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold;
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(135, 146, 162, 0.35);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(135, 146, 162, 0.55);
+}
