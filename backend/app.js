@@ -34,17 +34,13 @@ export function createApp() {
   // 2. ALLOWED FRONTEND ORIGINS
   // =====================================================
 
-  const allowedOrigins = [
-    'http://localhost:5173',
-    'http://localhost:5174',
-    'http://127.0.0.1:5173',
-    'http://127.0.0.1:5174',
-    'https://expense-lemon-six.vercel.app',
-    ...(env.allowedOrigins || []).map((origin) =>
-      origin.replace(/\/$/, '')
-    ),
-  ];
-
+const allowedOrigins = [
+    "http://localhost:5173",
+    "http://localhost:5174",
+    "http://127.0.0.1:5173",
+    "http://127.0.0.1:5174",
+    "https://expense-lemon-six.vercel.app"
+];
   // Remove duplicate origins
   const uniqueAllowedOrigins = [...new Set(allowedOrigins)];
 
@@ -53,47 +49,24 @@ export function createApp() {
   // =====================================================
 
   const corsOptions = {
-    origin(origin, callback) {
-      // Allow requests without an Origin header
-      if (!origin) {
-        return callback(null, true);
-      }
+    origin: function (origin, callback) {
+        const isAllowed =
+            !origin ||
+            allowedOrigins.includes(origin) ||
+            /^https:\/\/expense-[a-z0-9-]+-rohann1422s-projects\.vercel\.app$/.test(origin);
 
-      const normalizedOrigin = origin.replace(/\/$/, '');
-
-      if (
-        uniqueAllowedOrigins.includes(normalizedOrigin) ||
-        env.isTest
-      ) {
-        console.log('Allowed CORS origin:', normalizedOrigin);
-        return callback(null, true);
-      }
-
-      console.error('Blocked CORS origin:', normalizedOrigin);
-
-      // Reject without generating an Express 500 error
-      return callback(null, false);
+        if (isAllowed) {
+            callback(null, true);
+        } else {
+            console.error("Blocked CORS origin:", origin);
+            callback(null, false);
+        }
     },
-
     credentials: true,
-
-    methods: [
-      'GET',
-      'POST',
-      'PUT',
-      'PATCH',
-      'DELETE',
-      'OPTIONS',
-    ],
-
-    allowedHeaders: [
-      'Content-Type',
-      'Authorization',
-      'X-Requested-With',
-    ],
-
-    optionsSuccessStatus: 204,
-  };
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization", "X-Requested-With"],
+    optionsSuccessStatus: 204
+};
 
   // Apply CORS before API routes and CSRF middleware.
   // cors handles OPTIONS preflight requests automatically.
