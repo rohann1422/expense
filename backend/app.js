@@ -18,7 +18,10 @@ export function createApp() {
 
   app.set('trust proxy', 1);
 
-  // Security headers
+  // =====================================================
+  // 1. SECURITY HEADERS
+  // =====================================================
+
   app.use(
     helmet({
       crossOriginResourcePolicy: {
@@ -27,94 +30,142 @@ export function createApp() {
     })
   );
 
-  // Allowed frontend origins
+  // =====================================================
+  // 2. ALLOWED FRONTEND ORIGINS
+  // =====================================================
+
   const allowedOrigins = [
     'http://localhost:5173',
-  'http://localhost:5174',
+    'http://localhost:5174',
+    'http://127.0.0.1:5173',
+    'http://127.0.0.1:5174',
     'https://expense-lemon-six.vercel.app',
     ...(env.allowedOrigins || []).map((origin) =>
       origin.replace(/\/$/, '')
     ),
   ];
 
-  // CORS configuration
-  app.use(
-    cors({
-      origin(origin, callback) {
-        // Allow requests without an Origin header
-        if (!origin) {
-          return callback(null, true);
-        }
+  // Remove duplicate origins
+  const uniqueAllowedOrigins = [...new Set(allowedOrigins)];
 
-        const normalizedOrigin = origin.replace(/\/$/, '');
+  // =====================================================
+  // 3. CORS CONFIGURATION
+  // =====================================================
 
-        if (
-          allowedOrigins.includes(normalizedOrigin) ||
-          env.isTest
-        ) {
-          return callback(null, true);
-        }
+  const corsOptions = {
+    origin(origin, callback) {
+      // Allow requests without an Origin header
+      if (!origin) {
+        return callback(null, true);
+      }
 
-        console.error('Blocked CORS origin:', normalizedOrigin);
+      const normalizedOrigin = origin.replace(/\/$/, '');
 
-        return callback(new Error('CORS origin not allowed'));
-      },
+      if (
+        uniqueAllowedOrigins.includes(normalizedOrigin) ||
+        env.isTest
+      ) {
+        console.log('Allowed CORS origin:', normalizedOrigin);
+        return callback(null, true);
+      }
 
-      credentials: true,
+      console.error('Blocked CORS origin:', normalizedOrigin);
 
-      methods: [
-        'GET',
-        'POST',
-        'PUT',
-        'PATCH',
-        'DELETE',
-        'OPTIONS',
-      ],
+      // Reject without generating an Express 500 error
+      return callback(null, false);
+    },
 
-      allowedHeaders: [
-        'Content-Type',
-        'Authorization',
-        'X-Requested-With',
-      ],
-    })
-  );
+    credentials: true,
 
-  // HTTP request logging
+    methods: [
+      'GET',
+      'POST',
+      'PUT',
+      'PATCH',
+      'DELETE',
+      'OPTIONS',
+    ],
+
+    allowedHeaders: [
+      'Content-Type',
+      'Authorization',
+      'X-Requested-With',
+    ],
+
+    optionsSuccessStatus: 204,
+  };
+
+  // Apply CORS before API routes and CSRF middleware.
+  // cors handles OPTIONS preflight requests automatically.
+  app.use(cors(corsOptions));
+
+  // =====================================================
+  // 4. HTTP REQUEST LOGGING
+  // =====================================================
+
   if (!env.isTest) {
     app.use(morgan(env.isProd ? 'combined' : 'dev'));
   }
 
-  // Body parsing
+  // =====================================================
+  // 5. BODY PARSING
+  // =====================================================
+
   app.use(express.json({ limit: '2mb' }));
   app.use(express.urlencoded({ extended: true, limit: '2mb' }));
 
-  // Cookie parser
+  // =====================================================
+  // 6. COOKIE PARSER
+  // =====================================================
+
   app.use(cookieParser());
 
-  // Prevent NoSQL injection
+  // =====================================================
+  // 7. NOSQL INJECTION PROTECTION
+  // =====================================================
+
   app.use(mongoSanitize());
 
-  // Prevent HTTP parameter pollution
+  // =====================================================
+  // 8. HTTP PARAMETER POLLUTION PROTECTION
+  // =====================================================
+
   app.use(hpp());
 
-  // Static receipt uploads
+  // =====================================================
+  // 9. STATIC RECEIPT UPLOADS
+  // =====================================================
+
   app.use(
     '/uploads',
     (_req, res, next) => {
       res.setHeader('X-Content-Type-Options', 'nosniff');
+
       res.setHeader(
         'Content-Security-Policy',
         "default-src 'none'; img-src 'self';"
       );
+
       next();
     },
     express.static(env.uploadsDir)
   );
 
-  // API routes
-  app.use('/api', apiLimiter, csrfOriginCheck, apiRoutes);
+  // =====================================================
+  // 10. API ROUTES
+  // =====================================================
 
-  // Health/root endpoint
+  app.use(
+    '/api',
+    apiLimiter,
+    csrfOriginCheck,
+    apiRoutes
+  );
+
+  // =====================================================
+  // 11. ROOT / HEALTH ENDPOINT
+  // =====================================================
+
   app.get('/', (_req, res) => {
     res.json({
       name: 'PennyWise API',
@@ -123,8 +174,16 @@ export function createApp() {
     });
   });
 
-  // Error handling
+  // =====================================================
+  // 12. NOT FOUND HANDLER
+  // =====================================================
+
   app.use(notFoundHandler);
+
+  // =====================================================
+  // 13. GLOBAL ERROR HANDLER
+  // =====================================================
+
   app.use(errorHandler);
 
   return app;
