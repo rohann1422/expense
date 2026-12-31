@@ -330,7 +330,7 @@ export default function PurchaseAssistantPage() {
                         <select
                           value={h.decisionStatus}
                           onChange={(e) => handleStatusChange(h._id, e.target.value)}
-                          className="rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0F172A] px-2 py-1 text-xs"
+                          className="rounded-lg border border-slate-200 dark:border-pink-900/60 bg-white dark:bg-[#24121D] px-2 py-1 text-xs"
                         >
                           <option value="pending">Pending</option>
                           <option value="waiting">Waiting</option>

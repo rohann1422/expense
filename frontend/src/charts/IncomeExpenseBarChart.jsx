@@ -30,7 +30,7 @@ export function IncomeExpenseBarChart({ data = [], height = 280 }) {
         <YAxis tick={{ fontSize: 11, fill: '#8792A2' }} axisLine={false} tickLine={false} tickFormatter={formatCompact} />
         <Tooltip
           contentStyle={{
-            backgroundColor: '#14213D',
+            backgroundColor: '#9D174D',
             border: 'none',
             borderRadius: '12px',
             color: '#fff',
@@ -40,8 +40,8 @@ export function IncomeExpenseBarChart({ data = [], height = 280 }) {
           formatter={(value, name) => [format(value), name === 'income' ? 'Income' : name === 'expense' ? 'Expenses' : 'Savings']}
         />
         <Legend wrapperStyle={{ fontSize: '12px', paddingTop: '8px' }} />
-        <Bar dataKey="income" name="Income" fill="#10B981" radius={[6, 6, 0, 0]} maxBarSize={32} />
-        <Bar dataKey="expense" name="Expenses" fill="#14213D" radius={[6, 6, 0, 0]} maxBarSize={32} />
+        <Bar dataKey="income" name="Income" fill="#EC4899" radius={[6, 6, 0, 0]} maxBarSize={32} />
+        <Bar dataKey="expense" name="Expenses" fill="#9D174D" radius={[6, 6, 0, 0]} maxBarSize={32} />
       </BarChart>
     </ResponsiveContainer>
   );

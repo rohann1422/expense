@@ -160,15 +160,15 @@ export default function AnalyticsPage() {
               <XAxis dataKey="label" tick={{ fontSize: 11, fill: '#8792A2' }} axisLine={false} tickLine={false} />
               <YAxis tick={{ fontSize: 11, fill: '#8792A2' }} axisLine={false} tickLine={false} tickFormatter={formatCompact} />
               <Tooltip
-                contentStyle={{ backgroundColor: '#14213D', border: 'none', borderRadius: '10px', color: '#fff', fontSize: '12px' }}
+                contentStyle={{ backgroundColor: '#9D174D', border: 'none', borderRadius: '10px', color: '#fff', fontSize: '12px' }}
                 formatter={(v) => [format(v), 'Net Savings']}
               />
               <Line
                 type="monotone"
                 dataKey="savings"
-                stroke="#10B981"
+                stroke="#EC4899"
                 strokeWidth={2.5}
-                dot={{ r: 3.5, fill: '#10B981' }}
+                dot={{ r: 3.5, fill: '#EC4899' }}
                 activeDot={{ r: 5 }}
               />
             </LineChart>

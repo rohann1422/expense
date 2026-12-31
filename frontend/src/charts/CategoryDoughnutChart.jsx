@@ -42,7 +42,7 @@ export function CategoryDoughnutChart({ data = [], onSelectCategory }) {
             </Pie>
             <Tooltip
               contentStyle={{
-                backgroundColor: '#14213D',
+                backgroundColor: '#9D174D',
                 border: 'none',
                 borderRadius: '10px',
                 color: '#fff',

@@ -120,7 +120,7 @@ export function AppLayout() {
     .slice(0, 2);
 
   const SidebarContent = (
-    <div className="flex flex-col h-full bg-white dark:bg-[#0E1626] border-r border-slate-200/80 dark:border-slate-800">
+    <div className="flex flex-col h-full bg-white dark:bg-[#280F20] border-r border-slate-200/80 dark:border-pink-900/40">
       <div className="px-5 h-16 flex items-center justify-between border-b border-slate-100 dark:border-slate-800/80">
         <Logo size="md" />
         <button
@@ -197,7 +197,7 @@ export function AppLayout() {
   );
 
   return (
-    <div className="min-h-screen flex bg-canvas dark:bg-[#0B1120]">
+    <div className="min-h-screen flex bg-canvas dark:bg-[#210F19]">
       {/* Desktop Sidebar */}
       <aside className="hidden lg:block w-[252px] flex-shrink-0 sticky top-0 h-screen">
         {SidebarContent}
@@ -219,7 +219,7 @@ export function AppLayout() {
       {/* Main Column */}
       <div className="flex-1 flex flex-col min-w-0">
         {/* Sticky Top Header */}
-        <header className="sticky top-0 z-30 h-16 bg-white/90 dark:bg-[#0E1626]/90 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800 px-4 lg:px-7 flex items-center justify-between gap-3">
+        <header className="sticky top-0 z-30 h-16 bg-white/90 dark:bg-[#280F20]/90 backdrop-blur-md border-b border-slate-200/80 dark:border-pink-900/40 px-4 lg:px-7 flex items-center justify-between gap-3">
           <div className="flex items-center gap-3 flex-1 min-w-0">
             <button
               type="button"
@@ -237,7 +237,7 @@ export function AppLayout() {
                 value={globalSearch}
                 onChange={(e) => dispatch(setGlobalSearch(e.target.value))}
                 placeholder="Search transactions, merchants, tags..."
-                className="w-full rounded-xl bg-slate-100/80 dark:bg-slate-800/70 border border-transparent focus:border-emerald-500/40 focus:bg-white dark:focus:bg-[#11192B] pl-9 pr-3 py-2 text-sm text-ink dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 transition-all"
+                className="w-full rounded-xl bg-slate-100/80 dark:bg-pink-950/40 border border-transparent focus:border-emerald-500/40 focus:bg-white dark:focus:bg-[#2A1421] pl-9 pr-3 py-2 text-sm text-ink dark:text-slate-100 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 transition-all"
               />
             </form>
           </div>
@@ -279,7 +279,7 @@ export function AppLayout() {
             >
               <Bell size={18} />
               {unreadNotifications > 0 && (
-                <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-emerald-500 ring-2 ring-white dark:ring-[#0E1626]" />
+                <span className="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-emerald-500 ring-2 ring-white dark:ring-[#280F20]" />
               )}
             </button>
 
@@ -305,7 +305,7 @@ export function AppLayout() {
               {profileOpen && (
                 <>
                   <div className="fixed inset-0 z-10" onClick={() => setProfileOpen(false)} />
-                  <div className="absolute right-0 mt-2 w-52 z-20 rounded-2xl bg-white dark:bg-[#11192B] border border-slate-200 dark:border-slate-800 shadow-soft p-1.5">
+                  <div className="absolute right-0 mt-2 w-52 z-20 rounded-2xl bg-white dark:bg-[#2A1421] border border-slate-200 dark:border-pink-900/50 shadow-soft p-1.5">
                     <div className="px-3 py-2 border-b border-slate-100 dark:border-slate-800 mb-1">
                       <p className="text-xs font-semibold text-ink dark:text-white truncate">{user?.name}</p>
                       <p className="text-[11px] text-muted truncate">{user?.email}</p>

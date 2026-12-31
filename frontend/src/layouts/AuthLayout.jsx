@@ -11,7 +11,7 @@ export function AuthLayout({ children }) {
   ];
 
   return (
-    <div className="min-h-screen grid grid-cols-1 lg:grid-cols-12 bg-canvas dark:bg-[#0B1120]">
+    <div className="min-h-screen grid grid-cols-1 lg:grid-cols-12 bg-canvas dark:bg-[#210F19]">
       {/* Brand showcase panel */}
       <div className="hidden lg:flex lg:col-span-5 bg-navy text-white flex-col justify-between p-10 xl:p-12 relative overflow-hidden">
         <div className="absolute -top-24 -right-24 w-72 h-72 rounded-full bg-emerald-500/15 blur-3xl pointer-events-none" />

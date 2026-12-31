@@ -53,7 +53,7 @@ const ICON_MAP = {
   Wallet,
 };
 
-export function CategoryIcon({ name = 'Tag', color = '#10B981', size = 18, className = '' }) {
+export function CategoryIcon({ name = 'Tag', color = '#EC4899', size = 18, className = '' }) {
   const Icon = ICON_MAP[name] || Tag;
   return (
     <span

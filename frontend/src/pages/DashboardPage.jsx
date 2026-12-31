@@ -122,7 +122,7 @@ export default function DashboardPage() {
             className={`px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all ${
               dateRange === r.value
                 ? 'bg-navy text-white dark:bg-emerald-500'
-                : 'bg-white dark:bg-[#11192B] text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-50'
+                : 'bg-white dark:bg-[#2A1421] text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-pink-900/50 hover:bg-slate-50'
             }`}
           >
             {r.label}
@@ -411,7 +411,7 @@ export default function DashboardPage() {
                     <div className="flex items-center gap-3 min-w-0">
                       <CategoryIcon
                         name={tx.categoryId?.icon}
-                        color={tx.categoryId?.color || '#10B981'}
+                        color={tx.categoryId?.color || '#EC4899'}
                         size={16}
                       />
                       <div className="min-w-0">

@@ -9,7 +9,7 @@ export function ProtectedRoute({ requireOnboarding = true }) {
 
   if (!initialized) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-canvas dark:bg-[#0B1120] p-8">
+      <div className="min-h-screen flex items-center justify-center bg-canvas dark:bg-[#210F19] p-8">
         <div className="w-full max-w-4xl">
           <PageSkeleton />
         </div>
@@ -32,7 +32,7 @@ export function GuestRoute() {
   const { isAuthenticated, initialized, user } = useSelector((s) => s.auth);
   if (!initialized) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-canvas dark:bg-[#0B1120]">
+      <div className="min-h-screen flex items-center justify-center bg-canvas dark:bg-[#210F19]">
         <div className="w-8 h-8 border-2 border-emerald-500 border-t-transparent rounded-full animate-spin" />
       </div>
     );

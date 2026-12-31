@@ -83,7 +83,7 @@ export default function InsightsPage() {
     if (sev === 'danger') return { icon: AlertCircle, cls: 'border-red-200 bg-red-50/70 dark:bg-red-500/10 dark:border-red-500/30', iconCls: 'text-red-500' };
     if (sev === 'warning') return { icon: AlertTriangle, cls: 'border-amber-200 bg-amber-50/70 dark:bg-amber-500/10 dark:border-amber-500/30', iconCls: 'text-amber-500' };
     if (sev === 'positive') return { icon: CheckCircle2, cls: 'border-emerald-200 bg-mint/50 dark:bg-emerald-500/10 dark:border-emerald-500/30', iconCls: 'text-emerald-600' };
-    return { icon: Info, cls: 'border-slate-200 bg-white dark:bg-[#11192B] dark:border-slate-800', iconCls: 'text-navy dark:text-sky-400' };
+    return { icon: Info, cls: 'border-slate-200 bg-white dark:bg-[#2A1421] dark:border-pink-900/50', iconCls: 'text-navy dark:text-sky-400' };
   };
 
   if (loading && !data) {
@@ -235,7 +235,7 @@ export default function InsightsPage() {
                         <select
                           value={t.spendingClassification || 'essential'}
                           onChange={(e) => handleReclassify(t._id, e.target.value)}
-                          className="rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0F172A] px-2.5 py-1.5 text-xs font-medium"
+                          className="rounded-lg border border-slate-200 dark:border-pink-900/60 bg-white dark:bg-[#24121D] px-2.5 py-1.5 text-xs font-medium"
                         >
                           {SPENDING_CLASSIFICATIONS.map((c) => (
                             <option key={c.value} value={c.value}>{c.label}</option>

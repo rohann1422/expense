@@ -1,5 +1,25 @@
 import React from 'react';
 
+export function BowIcon({ className = '' }) {
+  return (
+    <svg viewBox="0 0 48 32" className={className} fill="none" aria-hidden="true">
+      <path d="M23 16C18 8 10 3 5 7C0 11 4 20 23 16Z" fill="currentColor" />
+      <path d="M25 16C30 8 38 3 43 7C48 11 44 20 25 16Z" fill="currentColor" />
+      <circle cx="24" cy="16" r="4.5" fill="currentColor" />
+      <path d="M22 19L17 29L23 26L26 29L26 19Z" fill="currentColor" />
+    </svg>
+  );
+}
+
+export function BowDecorations() {
+  return (
+    <div aria-hidden="true">
+      <BowIcon className="bow-decoration bow-decoration-left" />
+      <BowIcon className="bow-decoration bow-decoration-right" />
+    </div>
+  );
+}
+
 export function Logo({ size = 'md', light = false, showTagline = false }) {
   const iconSize = size === 'sm' ? 'w-8 h-8' : size === 'lg' ? 'w-11 h-11' : 'w-9 h-9';
   const textSize = size === 'sm' ? 'text-lg' : size === 'lg' ? 'text-2xl' : 'text-xl';
@@ -9,11 +29,7 @@ export function Logo({ size = 'md', light = false, showTagline = false }) {
       <div
         className={`${iconSize} rounded-xl bg-gradient-to-br from-navy to-navy-700 dark:from-emerald-500 dark:to-emerald-600 flex items-center justify-center shadow-sm flex-shrink-0`}
       >
-        <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="white" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-          <path d="M12 2L4 6v6c0 5.5 3.8 10 8 11 4.2-1 8-5.5 8-11V6l-8-4z" strokeOpacity="0.35" />
-          <path d="M8 14.5l3-3 2 2 4-4.5" stroke="#10B981" className="dark:stroke-white" strokeWidth="2.4" />
-          <circle cx="17" cy="9" r="1.2" fill="#10B981" className="dark:fill-white" />
-        </svg>
+        <BowIcon className="w-6 h-6 text-white" />
       </div>
       <div className="leading-tight">
         <div

@@ -190,7 +190,7 @@ export default function BudgetsPage() {
                 <div className="flex items-center gap-3 min-w-0">
                   <CategoryIcon
                     name={b.categoryId?.icon || 'PiggyBank'}
-                    color={b.categoryId?.color || '#14213D'}
+                    color={b.categoryId?.color || '#9D174D'}
                     size={18}
                   />
                   <div className="min-w-0">

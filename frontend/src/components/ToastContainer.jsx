@@ -7,22 +7,22 @@ import { removeToast } from '../redux/slices/uiSlice.js';
 const STYLES = {
   success: {
     icon: CheckCircle2,
-    classes: 'border-emerald-200 dark:border-emerald-500/30 bg-white dark:bg-[#11192B]',
+    classes: 'border-emerald-200 dark:border-emerald-500/30 bg-white dark:bg-[#2A1421]',
     iconClass: 'text-emerald-500',
   },
   error: {
     icon: AlertCircle,
-    classes: 'border-red-200 dark:border-red-500/30 bg-white dark:bg-[#11192B]',
+    classes: 'border-red-200 dark:border-red-500/30 bg-white dark:bg-[#2A1421]',
     iconClass: 'text-red-500',
   },
   warning: {
     icon: AlertTriangle,
-    classes: 'border-amber-200 dark:border-amber-500/30 bg-white dark:bg-[#11192B]',
+    classes: 'border-amber-200 dark:border-amber-500/30 bg-white dark:bg-[#2A1421]',
     iconClass: 'text-amber-500',
   },
   info: {
     icon: Info,
-    classes: 'border-slate-200 dark:border-slate-700 bg-white dark:bg-[#11192B]',
+    classes: 'border-slate-200 dark:border-pink-900/50 bg-white dark:bg-[#2A1421]',
     iconClass: 'text-navy dark:text-sky-400',
   },
 };

@@ -63,7 +63,7 @@ export default function SettingsPage() {
     },
   });
 
-  const [newCat, setNewCat] = useState({ name: '', type: 'expense', color: '#10B981' });
+  const [newCat, setNewCat] = useState({ name: '', type: 'expense', color: '#EC4899' });
   const [pwd, setPwd] = useState({ currentPassword: '', newPassword: '', confirmPassword: '' });
   const [deletePwd, setDeletePwd] = useState('');
 
@@ -118,7 +118,7 @@ export default function SettingsPage() {
     try {
       const res = await categoryApi.create(newCat);
       dispatch(setCategoriesLocal([...categories, res.data.data]));
-      setNewCat({ name: '', type: 'expense', color: '#10B981' });
+      setNewCat({ name: '', type: 'expense', color: '#EC4899' });
       toast.success('Category added.');
     } catch (err) {
       toast.error(getApiErrorMessage(err));

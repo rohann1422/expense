@@ -41,7 +41,7 @@ export function Modal({ open, onClose, title, subtitle, size = 'md', children })
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.96, y: 12 }}
             transition={{ duration: 0.18 }}
-            className={`relative z-10 w-full ${maxW} bg-white dark:bg-[#11192B] border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl max-h-[90vh] flex flex-col`}
+            className={`relative z-10 w-full ${maxW} bg-white dark:bg-[#2A1421] border border-slate-200 dark:border-pink-900/50 rounded-2xl shadow-2xl max-h-[90vh] flex flex-col`}
           >
             <div className="flex items-start justify-between px-6 py-4 border-b border-slate-100 dark:border-slate-800">
               <div>

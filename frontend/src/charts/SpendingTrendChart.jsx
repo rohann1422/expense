@@ -26,8 +26,8 @@ export function SpendingTrendChart({ data = [], showPrevious = true, height = 27
       <AreaChart data={data} margin={{ top: 10, right: 12, left: -8, bottom: 0 }}>
         <defs>
           <linearGradient id="pwEmeraldFill" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="5%" stopColor="#10B981" stopOpacity={0.28} />
-            <stop offset="95%" stopColor="#10B981" stopOpacity={0.01} />
+            <stop offset="5%" stopColor="#EC4899" stopOpacity={0.28} />
+            <stop offset="95%" stopColor="#EC4899" stopOpacity={0.01} />
           </linearGradient>
           <linearGradient id="pwPrevFill" x1="0" y1="0" x2="0" y2="1">
             <stop offset="5%" stopColor="#8792A2" stopOpacity={0.14} />
@@ -50,7 +50,7 @@ export function SpendingTrendChart({ data = [], showPrevious = true, height = 27
         />
         <Tooltip
           contentStyle={{
-            backgroundColor: '#14213D',
+            backgroundColor: '#9D174D',
             border: 'none',
             borderRadius: '12px',
             color: '#fff',
@@ -76,10 +76,10 @@ export function SpendingTrendChart({ data = [], showPrevious = true, height = 27
         <Area
           type="monotone"
           dataKey="current"
-          stroke="#10B981"
+          stroke="#EC4899"
           strokeWidth={2.5}
           fill="url(#pwEmeraldFill)"
-          activeDot={{ r: 5, fill: '#10B981', stroke: '#fff', strokeWidth: 2 }}
+          activeDot={{ r: 5, fill: '#EC4899', stroke: '#fff', strokeWidth: 2 }}
         />
       </AreaChart>
     </ResponsiveContainer>

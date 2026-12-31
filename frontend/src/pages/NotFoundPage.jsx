@@ -4,7 +4,7 @@ import { Compass } from 'lucide-react';
 
 export default function NotFoundPage() {
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center p-6 text-center bg-canvas dark:bg-[#0B1120]">
+    <div className="min-h-screen flex flex-col items-center justify-center p-6 text-center bg-canvas dark:bg-[#210F19]">
       <div className="w-16 h-16 rounded-2xl bg-mint text-emerald-600 flex items-center justify-center mb-5">
         <Compass size={32} />
       </div>

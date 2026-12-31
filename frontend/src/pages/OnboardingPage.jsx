@@ -62,7 +62,7 @@ export default function OnboardingPage() {
       toast.info('That category is already included.');
       return;
     }
-    setCustomCategories((prev) => [...prev, { name: trimmed, icon: 'Tag', color: '#10B981' }]);
+    setCustomCategories((prev) => [...prev, { name: trimmed, icon: 'Tag', color: '#EC4899' }]);
     setNewCatName('');
   };
 
@@ -96,7 +96,7 @@ export default function OnboardingPage() {
   const steps = ['Personal Info', 'Financial Goals', 'Monthly Budget', 'Categories'];
 
   return (
-    <div className="min-h-screen bg-canvas dark:bg-[#0B1120] py-10 px-4 flex flex-col items-center">
+    <div className="min-h-screen bg-canvas dark:bg-[#210F19] py-10 px-4 flex flex-col items-center">
       <div className="mb-8">
         <Logo size="lg" showTagline />
       </div>

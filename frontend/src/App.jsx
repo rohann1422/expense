@@ -5,6 +5,8 @@ import { fetchCurrentUser } from './redux/slices/authSlice.js';
 import { useTheme } from './hooks/useTheme.js';
 import { ErrorBoundary } from './components/ErrorBoundary.jsx';
 import { ToastContainer } from './components/ToastContainer.jsx';
+import { BowDecorations } from './components/Logo.jsx';
+import { StrawberryRain } from './components/StrawberryRain.jsx';
 import { AppRoutes } from './routes/AppRoutes.jsx';
 
 export default function App() {
@@ -20,6 +22,8 @@ export default function App() {
       <BrowserRouter>
         <AppRoutes />
         <ToastContainer />
+        <BowDecorations />
+        <StrawberryRain />
       </BrowserRouter>
     </ErrorBoundary>
   );
